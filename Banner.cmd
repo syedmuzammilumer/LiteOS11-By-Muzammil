@@ -1,0 +1,3 @@
+@echo off
+timeout /t 4 /nobreak >nul
+powershell -ExecutionPolicy Bypass -WindowStyle Hidden -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $img=[System.Drawing.Image]::FromFile('C:\Windows\Web\splash.jpg'); $f=New-Object Windows.Forms.Form; $f.FormBorderStyle='None'; $f.StartPosition='CenterScreen'; $f.TopMost=$true; $f.Width=960; $f.Height=540; $pb=New-Object Windows.Forms.PictureBox; $pb.Image=$img; $pb.SizeMode='StretchImage'; $pb.Dock='Fill'; $f.Controls.Add($pb); $t=New-Object Windows.Forms.Timer; $t.Interval=4000; $t.Add_Tick({$f.Close()}); $t.Start(); [void]$f.ShowDialog(); $img.Dispose()"
